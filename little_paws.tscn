@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dsdxufwnaos7l"]
+
+[ext_resource type="Script" uid="uid://dfce75p3ace7m" path="res://main.gd" id="1_hryh7"]
+
+[node name="LittlePaws" type="Node2D" unique_id=509228138]
+script = ExtResource("1_hryh7")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1074837329]
+floor_snap_length = 0.0

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ereifarielox"]
+
+[ext_resource type="Script" uid="uid://dfce75p3ace7m" path="res://main.gd" id="1_main"]
+
+[node name="kitty run" type="Node2D" unique_id=509228138]
+script = ExtResource("1_main")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1074837329]
+floor_snap_length = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1196800149]
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatedSprite2D" unique_id=1546375127]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/Sprite2D" unique_id=451020837]
+
+[node name="TileMap" type="TileMap" parent="AnimatedSprite2D/Sprite2D/CollisionShape2D" unique_id=108469349]
+format = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatedSprite2D/Sprite2D/CollisionShape2D/TileMap" unique_id=1521871627]
+
+[node name="Node2D" type="Node2D" parent="AnimatedSprite2D/Sprite2D/CollisionShape2D/TileMap/AnimationPlayer" unique_id=1948661270]
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimatedSprite2D/Sprite2D/CollisionShape2D/TileMap/AnimationPlayer/Node2D" unique_id=713080466]

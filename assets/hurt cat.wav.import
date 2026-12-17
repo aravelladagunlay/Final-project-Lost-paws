@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ce545aqwdalh3"
+path="res://.godot/imported/hurt cat.wav-e9b42295cd6f30605e317b8d8ec243e1.sample"
+
+[deps]
+
+source_file="res://assets/hurt cat.wav"
+dest_files=["res://.godot/imported/hurt cat.wav-e9b42295cd6f30605e317b8d8ec243e1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
