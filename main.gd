@@ -31,8 +31,7 @@ const FISH_SOUND_PATH := "res://assets/Fish heal.wav"
 const HURT_SOUND_PATH := "res://assets/hurt cat.wav"
 const FISH_SPRITE_PATH := "res://assets/Healing Fish.png"
 const PLATFORM_SHEET_PATH := "res://assets/platforms.png"
-# Ilisi ang filename kung lahi ang ngalan sa imong mp3
-const DOG_BARK_PATH := "res://assets/dog bark.mp3"
+const DOG_BARK_PATH := "res://assets/Dog_Bark.mp3"
 const RABBIT_SOUND_PATH := "res://assets/rabbit_squeak.wav"
 const ADVENTURE_MUSIC_PATH := "res://assets/adventure music.wav"
 
@@ -159,20 +158,22 @@ func _setup_audio() -> void:
 	rabbit_player.volume_db = -5.0
 	audio_root.add_child(rabbit_player)
 
-# Find a sound in res://assets by keyword (works for .mp3 / .wav / .ogg)
+# Find a sound: use the exact file first, otherwise search res://assets by keyword
 func _find_sound(keyword: String, fallback: String) -> AudioStream:
+	if ResourceLoader.exists(fallback):
+		return load(fallback)
 	var dir := DirAccess.open("res://assets")
 	if dir != null:
 		for file_name in dir.get_files():
 			var clean := file_name.trim_suffix(".import")
 			var lower := clean.to_lower()
-			if keyword in lower and (lower.ends_with(".mp3") or lower.ends_with(".wav") or lower.ends_with(".ogg")):
+			if keyword in lower and "hurt" not in lower and (lower.ends_with(".mp3") or lower.ends_with(".wav") or lower.ends_with(".ogg")):
 				var stream = load("res://assets/" + clean)
 				if stream != null:
 					print("Loaded sound: ", clean)
 					return stream
-	print("Sound not found for '", keyword, "', using fallback: ", fallback)
-	return load(fallback)
+	print("Sound not found for '", keyword, "'")
+	return null
 
 # Celebration fanfare built entirely in code (no sound file needed)
 func _add_tone(samples: PackedFloat32Array, rate: int, freq: float, start: float, dur: float, vol: float) -> void:
@@ -1143,7 +1144,11 @@ func _show_celebration() -> void:
 	replay.size = Vector2(300, 66)
 	replay.add_theme_font_override("font", pixel_font)
 	replay.add_theme_font_size_override("font_size", 15)
-	replay.pressed.connect(_start_game)
+	replay.pressed.connect(func():
+		message_label.text = ""
+		message_time = 0.0
+		_begin_game(0)
+	)
 	celebration_overlay.add_child(replay)
 	var menu := Button.new()
 	menu.text = "  MAIN MENU  "
